@@ -578,7 +578,7 @@ class my_ml_dsa:
             else:
                 ct0 = [x.intt() for x in self.scalarVectorNTT(c_hat, t0_hat)]
                 h = [polyRing.makeHint(-ct0[i], w[i] - cs2[i] + ct0[i], self.gamma_2) for i in range(self.k)]
-                if self.inf_norm(ct0) > self.gamma_2 or sum([sum(poly.coeff) for poly in h]) > self.omega:
+                if self.inf_norm(ct0) >= self.gamma_2 or sum([sum(poly.coeff) for poly in h]) > self.omega:
                     z, h = None, None
             kappa += self.l
 
