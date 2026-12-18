@@ -436,7 +436,7 @@ class my_ml_dsa:
         s_bytes = 96 if self.eta == 2 else 128
         s1_offset = 128
         s2_offset = 128 + self.l * s_bytes
-        t0_offset = 128 + 2*(self.l * s_bytes)
+        t0_offset = 128 + (self.l + self.k) * s_bytes
         bitlen = 3 if self.eta == 2 else 4 if self.eta == 4 else None
 
         s1 = [polyRing.bitUnpack(sk[s1_offset+i*s_bytes:], self.eta, bitlen) for i in range(self.l)]
